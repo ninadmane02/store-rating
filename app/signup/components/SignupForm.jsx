@@ -2,7 +2,6 @@
 
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
-import { useState } from 'react'; // Importing useState for a hypothetical loading state
 
 export default function SignUpForm() {
     const {
