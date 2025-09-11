@@ -70,7 +70,7 @@ const Hero = () => {
                 <h2 className='text-2xl font-semibold text-start'>Featured stores</h2>
 
                 {/* store cards section */}
-                <div className='grid grid-cols-2 justify-center items-center lg:grid-cols-4 gap-4 md:gap-10'>
+                <div className='grid grid-cols-2 justify-center items-center lg:grid-cols-4 gap-5 md:gap-10'>
                     <StoreCard />
                     <StoreCard />
                     <StoreCard />

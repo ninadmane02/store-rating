@@ -143,7 +143,7 @@ const StoreDetails = () => {
       </div>
 
       {/* review section */}
-      <div className='w-full grid grid-cols-1 md:grid-cols-2 gap-12'>
+      <div className='mt-5 md:mt-0 w-full grid grid-cols-1 md:grid-cols-2 gap-12'>
         <Review />
         <Review />
         <Review />
