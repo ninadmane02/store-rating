@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import { useForm } from 'react-hook-form';
 
@@ -18,19 +19,34 @@ const AddStoreForm = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className='w-[80%] flex flex-col gap-5'>
+        <form onSubmit={handleSubmit(onSubmit)} className='w-full md:w-[60%] flex flex-col gap-5'>
 
             {/* First Name */}
             <div className='flex flex-col gap-1'>
-                <label htmlFor="ownerName" className='font-semibold'>Owner Full Name</label>
+                <label htmlFor="ownerFirstName" className='font-semibold'>Owner First Name</label>
                 <input
                     type="text"
-                    id='ownerName'
-                    name='ownerName'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
-                    {...register('ownerName', { required: 'Owner name is required' })}
+                    id='ownerFirstName'
+                    name='ownerFirstName'
+                    placeholder='Owner First Name'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
+                    {...register('ownerFirstName', { required: 'Owner first name is required' })}
                 />
-                {errors.ownerName && <span className='text-red-500 text-xs mt-1'>{errors.ownerName.message}</span>}
+                {errors.ownerFirstName && <span className='text-red-500 text-xs mt-1'>{errors.ownerFirstName.message}</span>}
+            </div>
+
+            {/* First Name */}
+            <div className='flex flex-col gap-1'>
+                <label htmlFor="ownerLatName" className='font-semibold'>Owner Full Name</label>
+                <input
+                    type="text"
+                    id='ownerLatName'
+                    name='ownerLatName'
+                    placeholder='Owner Last Name'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
+                    {...register('ownerLatName', { required: 'Owner Last is required' })}
+                />
+                {errors.ownerLatName && <span className='text-red-500 text-xs mt-1'>{errors.ownerLatName.message}</span>}
             </div>
 
             {/* Store Name */}
@@ -40,7 +56,8 @@ const AddStoreForm = () => {
                     type="text"
                     id='storeName'
                     name='storeName'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Store Name'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('storeName', { required: 'Store name is required' })}
                 />
                 {errors.storeName && <span className='text-red-500 text-xs mt-1'>{errors.storeName.message}</span>}
@@ -53,7 +70,8 @@ const AddStoreForm = () => {
                     type="text"
                     id='location'
                     name='location'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Location'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('location', { required: 'Location is required' })}
                 />
                 {errors.location && <span className='text-red-500 text-xs mt-1'>{errors.location.message}</span>}
@@ -62,13 +80,14 @@ const AddStoreForm = () => {
             {/* Store about */}
             <div className='flex flex-col gap-1'>
                 <label htmlFor="about" className='font-semibold'>Store Info</label>
-                <input
+                <textarea
                     type="text"
                     id='about'
                     name='about'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Add Store Info'
+                    className='h-20 w-full p-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('about', { required: 'Store info. is required' })}
-                />
+                ></textarea>
                 {errors.about && <span className='text-red-500 text-xs mt-1'>{errors.about.message}</span>}
             </div>
 
@@ -98,7 +117,8 @@ const AddStoreForm = () => {
                     type="email"
                     id='email'
                     name='email'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Email'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('email', {
                         required: 'Email is required',
                         pattern: {
@@ -117,7 +137,8 @@ const AddStoreForm = () => {
                     type="password"
                     id='password'
                     name='password'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Password'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('password', {
                         required: 'Password is required',
                         minLength: {
@@ -139,7 +160,7 @@ const AddStoreForm = () => {
                 className='w-full py-2 text-white bg-black hover:bg-zinc-700 rounded cursor-pointer transition-all duration-300'
                 disabled={isSubmitting} // Disables the button while the form is submitting
             >
-                {isSubmitting ? 'Submitting...' : 'Submit'}
+                {isSubmitting ? 'Adding Store...' : 'Add Store'}
             </button>
         </form>
     );

@@ -9,8 +9,6 @@ import { IoAdd } from "react-icons/io5";
 import StoreTable from './StoreTable';
 import Link from 'next/link';
 import UserTable from './UserTable';
-import AddStoreForm from './AddStoreForm';
-import AddUserForm from './AddUserForm';
 
 const Hero = () => {
 
@@ -75,11 +73,18 @@ const Hero = () => {
                         Management
                     </h4>
                 </div>
+                {openStoreTable ?
+                    <Link href={'/admin/addstore'} className='px-3 md:px-4 py-2 text-sm border border-zinc-300 rounded-3xl flex gap-1 items-center bg-white hover:bg-zinc-50 cursor-pointer transition-all duration-200'>
+                        <IoAdd className='text-xl' />
+                        Add Store
+                    </Link>
+                    :
+                    <Link href={'/admin/adduser'} className='px-3 md:px-4 py-2 text-sm border border-zinc-300 rounded-3xl flex gap-1 items-center bg-white hover:bg-zinc-50 cursor-pointer transition-all duration-200'>
+                        <IoAdd className='text-xl' />
+                        Add User
+                    </Link>
+                }
 
-                <button className='px-3 md:px-4 py-2 text-sm border border-zinc-300 rounded-3xl flex gap-1 items-center bg-white hover:bg-zinc-50 cursor-pointer transition-all duration-200'>
-                    <IoAdd className='text-xl' />
-                    Add Store
-                </button>
 
             </div>
 

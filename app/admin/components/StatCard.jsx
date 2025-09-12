@@ -1,5 +1,4 @@
 import React from 'react'
-import { BiStoreAlt } from "react-icons/bi";
 
 const StatCard = ({ title, count, discreption, icon }) => {
     return (

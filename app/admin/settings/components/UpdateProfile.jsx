@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+'use client'
 import { useForm } from 'react-hook-form';
 
-// The AddUserForm component handles the form logic and UI
-const AddUserForm = () => {
+const UpdateProfile = () => {
     const {
         register,
         handleSubmit,
@@ -19,7 +18,7 @@ const AddUserForm = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className='w-[80%] flex flex-col gap-5'>
+        <form onSubmit={handleSubmit(onSubmit)} className='w-full md:w-[60%] flex flex-col gap-5'>
 
             {/* First Name */}
             <div className='flex flex-col gap-1'>
@@ -28,7 +27,8 @@ const AddUserForm = () => {
                     type="text"
                     id='firstName'
                     name='firstName'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='First Name'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('firstName', { required: 'First name is required' })}
                 />
                 {errors.firstName && <span className='text-red-500 text-xs mt-1'>{errors.firstName.message}</span>}
@@ -41,7 +41,8 @@ const AddUserForm = () => {
                     type="text"
                     id='lastName'
                     name='lastName'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Last Name'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('lastName', { required: 'Last name is required' })}
                 />
                 {errors.lastName && <span className='text-red-500 text-xs mt-1'>{errors.lastName.message}</span>}
@@ -54,7 +55,8 @@ const AddUserForm = () => {
                     type="email"
                     id='email'
                     name='email'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Email'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('email', {
                         required: 'Email is required',
                         pattern: {
@@ -73,7 +75,8 @@ const AddUserForm = () => {
                     type="password"
                     id='password'
                     name='password'
-                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
+                    placeholder='Password'
+                    className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
                     {...register('password', {
                         required: 'Password is required',
                         minLength: {
@@ -95,10 +98,10 @@ const AddUserForm = () => {
                 className='w-full py-2 text-white bg-black hover:bg-zinc-700 rounded cursor-pointer transition-all duration-300'
                 disabled={isSubmitting} // Disables the button while the form is submitting
             >
-                {isSubmitting ? 'Submitting...' : 'Submit'}
+                {isSubmitting ? 'Updating Profile...' : 'Update Profile'}
             </button>
         </form>
-    );
-};
+    )
+}
 
-export default AddUserForm;
+export default UpdateProfile

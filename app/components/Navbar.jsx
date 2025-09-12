@@ -80,22 +80,22 @@ const Navbar = () => {
                         {/* links */}
                         <div className='mt-2 mb-2 flex flex-col'>
 
-                            <Link href={'/'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
+                            <Link href={'/admin'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
                                 <LuLayoutDashboard className='text-xl' />
                                 Dashboard
                             </Link>
 
-                            <Link href={'/'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
+                            <Link href={'/admin/addstore'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
                                 <GrShop className='text-xl' />
-                                Shops
+                                Add Store
                             </Link>
 
-                            <Link href={'/'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
+                            <Link href={'/admin/adduser'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
                                 <TbUsers className='text-xl' />
-                                Users
+                                Add User
                             </Link>
 
-                            <Link href={'/'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
+                            <Link href={'/admin/settings'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
                                 <LuSettings className='text-xl' />
                                 Settings
                             </Link>
