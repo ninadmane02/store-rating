@@ -2,41 +2,58 @@
 import React, { useState, useEffect } from 'react'
 import { collection, onSnapshot, query } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
-import { FiSearch } from "react-icons/fi"; //search icon
+import { FiSearch } from "react-icons/fi";
 import { MdOutlineRestaurant, MdLightbulbOutline } from "react-icons/md"; //restaurant, bulb icon
-import { GiClothes } from "react-icons/gi"; //cloth icon
 import { RiShoppingBasketFill } from "react-icons/ri"; //grocery
+import { GiClothes } from "react-icons/gi"; //cloth icon
 import StoreCard from './StoreCard';
 
 const Hero = () => {
-    const [stores, setStores] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [activeCategory, setActiveCategory] = useState('All');
-    // Add state for the search query
-    const [searchQuery, setSearchQuery] = useState('');
+  const [stores, setStores] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
-    useEffect(() => {
-        // Fetch stores from Firestore in real-time
-        const q = query(collection(db, "stores"));
-        const unsubscribe = onSnapshot(q, (querySnapshot) => {
-            const storesArray = [];
-            querySnapshot.forEach((doc) => {
-                storesArray.push({ id: doc.id, ...doc.data() });
-            });
-            setStores(storesArray);
-            setLoading(false);
+  useEffect(() => {
+    const q = query(collection(db, "stores"));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const storesArray = [];
+      querySnapshot.forEach((doc) => {
+        storesArray.push({ id: doc.id, ...doc.data() });
+      });
+
+      // For each store, listen to its reviews
+      storesArray.forEach((store, index) => {
+        const reviewsRef = collection(db, "stores", store.id, "reviews");
+        onSnapshot(reviewsRef, (reviewSnap) => {
+          let total = 0;
+          let count = reviewSnap.size;
+
+          reviewSnap.forEach((r) => {
+            total += r.data().rating;
+          });
+
+          const avg = count > 0 ? (total / count).toFixed(1) : 0;
+
+          storesArray[index].reviewCount = count;
+          storesArray[index].avgRating = avg;
+
+          // trigger re-render
+          setStores([...storesArray]);
+          setLoading(false);
         });
-
-        // Clean up the listener on component unmount
-        return () => unsubscribe();
-    }, []);
-
-    // Filter stores based on the active category and search query
-    const filteredStores = stores.filter(store => {
-        const matchesCategory = activeCategory === 'All' || store.category === activeCategory;
-        const matchesSearch = store.storeName.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCategory && matchesSearch;
+      });
     });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Filter logic
+  const filteredStores = stores.filter(store => {
+    const matchesCategory = activeCategory === 'All' || store.category === activeCategory;
+    const matchesSearch = store.storeName.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
     return (
         <section className='mt-16 h-fit min-h-screen w-full py-20 px-4 flex flex-col gap-8 items-center'>

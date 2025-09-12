@@ -1,49 +1,33 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form';
-import { addDoc, collection, doc, setDoc } from 'firebase/firestore';
+import { addDoc, collection } from 'firebase/firestore';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import SuccessAlert from '../../components/SuccessAlert';
 
 const AddStoreForm = () => {
-
-    const [successMessage, setSuccessMessage] = useState('Store & owner details added successfully!');
-
-    useEffect(() => {
-        // Automatically hide the success message after 5 seconds
-        if (successMessage) {
-            const timer = setTimeout(() => {
-                setSuccessMessage('');
-            }, 5000);
-            return () => clearTimeout(timer);
-        }
-    }, [successMessage]);
+    const [successMessage, setSuccessMessage] = useState('');
 
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
-        reset // Add reset function from useForm
+        reset
     } = useForm();
 
     const onSubmit = async (data) => {
         try {
             // Step 1: Create a new user account in Firebase Authentication
+            // This is crucial for the owner to be able to log in later
             const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
             const user = userCredential.user;
 
-            // Step 2: Save owner details to the 'users' collection with a default role of 'owner'
-            await setDoc(doc(db, "users", user.uid), {
-                firstName: data.ownerFirstName,
-                lastName: data.ownerLastName,
-                email: data.email,
-                role: "owner", // Set default role for store owners
-            });
-
-            // Step 3: Add a new document to the 'stores' collection
+            // Step 2: Save store details to the 'stores' collection
+            // You can use addDoc which generates an automatic ID
             await addDoc(collection(db, "stores"), {
+                ownerId: user.uid, // Linking the store to the new user's ID
                 ownerFirstName: data.ownerFirstName,
                 ownerLastName: data.ownerLastName,
                 storeName: data.storeName,
@@ -56,15 +40,14 @@ const AddStoreForm = () => {
             // Reset the form fields on successful submission
             reset();
             setSuccessMessage('Store & owner details added successfully!');
+
         } catch (error) {
             console.error("Error adding document or creating user: ", error);
             alert(`Failed to add store: ${error.message}`);
         }
     };
-
     return (
         <form onSubmit={handleSubmit(onSubmit)} className='w-full md:w-[60%] flex flex-col gap-5'>
-
             {/* Owner First Name */}
             <div className='flex flex-col gap-1'>
                 <label htmlFor="ownerFirstName" className='font-semibold'>Owner First Name</label>
