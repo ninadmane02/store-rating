@@ -1,8 +1,9 @@
 import React from 'react'
 import Image from 'next/image';
 import { FaStar } from "react-icons/fa";//star icon
+import Link from 'next/link';
 
-const StoreCard = () => {
+const StoreCard = ({ store }) => {
     return (
         <div className='w-40 md:w-64 h-fit flex flex-col gap-2 relative'>
 
@@ -13,16 +14,18 @@ const StoreCard = () => {
             </button>
 
             {/* shop image */}
+            <Link href={`/store`}>
             <Image src={'/store.jpg'} alt='store image' height={400} width={400} className='w-40 h-40 md:w-64 md:h-64 object-center object-cover rounded-3xl' />
+            </Link>
 
             <div>
                 {/* shop name */}
                 <h4 className='md:text-lg font-semibold'>
-                    Lorem, ipsum dolor.
+                    {store.storeName}
                 </h4>
 
                 {/* store adress */}
-                <p className='text-zinc-500 text-sm md:text-base'>Lorem ipsum elit...</p>
+                <p className='text-zinc-500 text-sm md:text-base'>{store.location}</p>
 
                 {/* total reviews */}
                 <button className='text-sm md:text-base text-zinc-800 cursor-pointer'>

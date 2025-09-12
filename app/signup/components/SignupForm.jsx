@@ -1,22 +1,53 @@
-"use client"
+"use client";
 
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { auth, db } from '@/lib/firebase';
 
 export default function SignUpForm() {
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        setError // Import setError from useForm
     } = useForm();
 
+    const router = useRouter();
+
     const onSubmit = async (data) => {
-        // You would typically handle form submission logic here, e.g.,
-        // sending the data to an API endpoint.
-        // For this example, we'll just log the data and simulate a delay.
-        console.log(data);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        alert('Form submitted successfully!');
+        try {
+            // Create a user with email and password in Firebase Authentication
+            const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+            const user = userCredential.user;
+
+            // Save user details to Firestore with a default role of 'user'
+            await setDoc(doc(db, "users", user.uid), {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+                role: "user",
+            });
+
+            // Push the user to the home page after successful sign-up
+            router.push('/');
+
+        } catch (error) {
+            console.error("Error signing up:", error.message);
+            // Check for the specific error code
+            if (error.code === 'auth/email-already-in-use') {
+                // Set a custom error message on the email field
+                setError('email', {
+                    type: 'manual',
+                    message: 'This email is already in use. Please sign in instead.'
+                });
+            } else {
+                // an alert for unexpected errors
+                alert(`Error signing up: ${error.message}`);
+            }
+        }
     };
 
     return (
@@ -64,6 +95,7 @@ export default function SignUpForm() {
                         },
                     })}
                 />
+                {/* This span now also shows the custom error from setError */}
                 {errors.email && <span className='text-red-500 text-xs mt-1'>{errors.email.message}</span>}
             </div>
 
@@ -94,7 +126,7 @@ export default function SignUpForm() {
             <button
                 type='submit'
                 className='py-2 text-white bg-black hover:bg-zinc-700 rounded cursor-pointer transition-all duration-300'
-                disabled={isSubmitting} // Disables the button while the form is submitting
+                disabled={isSubmitting}
             >
                 {isSubmitting ? 'Signing Up...' : 'Sign Up'}
             </button>

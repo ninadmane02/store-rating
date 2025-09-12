@@ -1,27 +1,71 @@
 'use client'
-import React from 'react'
+
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form';
+import { addDoc, collection, doc, setDoc } from 'firebase/firestore';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth, db } from '@/lib/firebase';
+import SuccessAlert from '../../components/SuccessAlert';
 
 const AddStoreForm = () => {
+
+    const [successMessage, setSuccessMessage] = useState('Store & owner details added successfully!');
+
+    useEffect(() => {
+        // Automatically hide the success message after 5 seconds
+        if (successMessage) {
+            const timer = setTimeout(() => {
+                setSuccessMessage('');
+            }, 5000);
+            return () => clearTimeout(timer);
+        }
+    }, [successMessage]);
+
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        reset // Add reset function from useForm
     } = useForm();
 
     const onSubmit = async (data) => {
-        // You would typically handle form submission logic here, e.g.,
-        // sending the data to an API endpoint.
-        // For this example, we'll just log the data and simulate a delay.
-        console.log(data);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        alert('Form submitted successfully!');
+        try {
+            // Step 1: Create a new user account in Firebase Authentication
+            const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+            const user = userCredential.user;
+
+            // Step 2: Save owner details to the 'users' collection with a default role of 'owner'
+            await setDoc(doc(db, "users", user.uid), {
+                firstName: data.ownerFirstName,
+                lastName: data.ownerLastName,
+                email: data.email,
+                role: "owner", // Set default role for store owners
+            });
+
+            // Step 3: Add a new document to the 'stores' collection
+            await addDoc(collection(db, "stores"), {
+                ownerFirstName: data.ownerFirstName,
+                ownerLastName: data.ownerLastName,
+                storeName: data.storeName,
+                location: data.location,
+                about: data.about,
+                category: data.category,
+                email: data.email,
+            });
+
+            // Reset the form fields on successful submission
+            reset();
+            setSuccessMessage('Store & owner details added successfully!');
+        } catch (error) {
+            console.error("Error adding document or creating user: ", error);
+            alert(`Failed to add store: ${error.message}`);
+        }
     };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className='w-full md:w-[60%] flex flex-col gap-5'>
 
-            {/* First Name */}
+            {/* Owner First Name */}
             <div className='flex flex-col gap-1'>
                 <label htmlFor="ownerFirstName" className='font-semibold'>Owner First Name</label>
                 <input
@@ -35,18 +79,18 @@ const AddStoreForm = () => {
                 {errors.ownerFirstName && <span className='text-red-500 text-xs mt-1'>{errors.ownerFirstName.message}</span>}
             </div>
 
-            {/* First Name */}
+            {/* Owner Last Name */}
             <div className='flex flex-col gap-1'>
-                <label htmlFor="ownerLatName" className='font-semibold'>Owner Full Name</label>
+                <label htmlFor="ownerLastName" className='font-semibold'>Owner Last Name</label>
                 <input
                     type="text"
-                    id='ownerLatName'
-                    name='ownerLatName'
+                    id='ownerLastName'
+                    name='ownerLastName'
                     placeholder='Owner Last Name'
                     className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200 placeholder:text-sm placeholder:text-zinc-400'
-                    {...register('ownerLatName', { required: 'Owner Last is required' })}
+                    {...register('ownerLastName', { required: 'Owner Last name is required' })}
                 />
-                {errors.ownerLatName && <span className='text-red-500 text-xs mt-1'>{errors.ownerLatName.message}</span>}
+                {errors.ownerLastName && <span className='text-red-500 text-xs mt-1'>{errors.ownerLastName.message}</span>}
             </div>
 
             {/* Store Name */}
@@ -162,6 +206,12 @@ const AddStoreForm = () => {
             >
                 {isSubmitting ? 'Adding Store...' : 'Add Store'}
             </button>
+
+            {/* Success Message */}
+            {successMessage && (
+                <SuccessAlert successMessage={successMessage} />
+            )}
+
         </form>
     );
 };

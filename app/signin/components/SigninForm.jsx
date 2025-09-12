@@ -1,8 +1,12 @@
+// components/SigninForm.js
 "use client"
 
 import { useForm } from 'react-hook-form';
 import Link from 'next/link';
-import { useState } from 'react'; // Importing useState for a hypothetical loading state
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase'; // Assuming you have a firebase.js config file
 
 export default function SigninForm() {
     const {
@@ -10,14 +14,35 @@ export default function SigninForm() {
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm();
+    const router = useRouter();
+    const [loginError, setLoginError] = useState(''); // State to hold login-related errors
 
     const onSubmit = async (data) => {
-        // You would typically handle form submission logic here, e.g.,
-        // sending the data to an API endpoint.
-        // For this example, we'll just log the data and simulate a delay.
-        console.log(data);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        alert('Form submitted successfully!');
+        setLoginError(''); // Clear any previous errors
+        try {
+            await signInWithEmailAndPassword(auth, data.email, data.password);
+            // On successful login, redirect the user to the home page
+            router.push('/');
+        } catch (error) {
+            console.error("Error signing in:", error.code, error.message);
+            // Handle specific Firebase auth errors and set the error state
+            switch (error.code) {
+                case 'auth/invalid-email':
+                    setLoginError('Invalid email address. Please check your email.');
+                    break;
+                case 'auth/user-not-found':
+                    setLoginError('No user found with this email.');
+                    break;
+                case 'auth/wrong-password':
+                    setLoginError('Invalid password.');
+                    break;
+                case 'auth/invalid-credential':
+                    setLoginError('Invalid email or password. Please try again.');
+                    break;
+                default:
+                    setLoginError('Failed to sign in. Please try again later.');
+            }
+        }
     };
 
     return (
@@ -52,18 +77,17 @@ export default function SigninForm() {
                     className='h-10 w-full px-2 border border-zinc-300 hover:ring-1 hover:ring-zinc-300 outline-none rounded transition-all duration-200'
                     {...register('password', {
                         required: 'Password is required',
-                        minLength: {
-                            value: 8,
-                            message: 'Password must be at least 8 characters',
-                        },
-                        pattern: {
-                            value: /^(?=.*[A-Z])(?=.*[!@#$&*])/,
-                            message: 'Password must include at least one uppercase letter and one special character (!@#$&*)',
-                        },
                     })}
                 />
                 {errors.password && <span className='text-red-500 text-xs mt-1'>{errors.password.message}</span>}
             </div>
+
+            {/* Error Box */}
+            {loginError && (
+                <div className='p-2 w-full text-red-500 rounded'>
+                    {loginError}
+                </div>
+            )}
 
             {/* Submit button */}
             <button
@@ -81,7 +105,6 @@ export default function SigninForm() {
                     Sign up here
                 </Link>
             </div>
-
         </form>
     );
 }

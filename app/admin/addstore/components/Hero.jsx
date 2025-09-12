@@ -7,7 +7,7 @@ import AddStoreForm from './AddStoreForm';
 
 const Hero = () => {
     return (
-        <section className='min-h-screen h-fit w-full mt-16 px-4 py-10 md:p-10 bg-zinc-100/50 flex flex-col gap-4 md:gap-6'>
+        <section className='min-h-screen h-fit w-full mt-16 px-4 py-10 md:p-10 bg-zinc-100/50 flex flex-col gap-4 md:gap-6 relative'>
 
             {/* heading */}
             <div>
@@ -31,8 +31,12 @@ const Hero = () => {
                 {/* heading */}
                 <h2 className='text-2xl font-semibold'>Add Store</h2>
 
+                {/* add store form */}
                 <AddStoreForm />
+
             </div>
+
+           
 
         </section>
     )

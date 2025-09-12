@@ -1,5 +1,12 @@
 'use client'
+
+import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
+import { db, auth } from '../../../../lib/firebase';
+import SuccessAlert from '../../components/SuccessAlert';
+import ErrorAlert from '../../components/ErrorAlert';
 
 // The AddUserForm component handles the form logic and UI
 const AddUserForm = () => {
@@ -7,15 +14,45 @@ const AddUserForm = () => {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        reset
     } = useForm();
+    const [successMessage, setSuccessMessage] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
+
+    useEffect(() => {
+        // Automatically hide the success or error message after 5 seconds
+        if (successMessage || errorMessage) {
+            const timer = setTimeout(() => {
+                setSuccessMessage('');
+                setErrorMessage('');
+            }, 6000);
+            return () => clearTimeout(timer);
+        }
+    }, [successMessage, errorMessage]);
 
     const onSubmit = async (data) => {
-        // You would typically handle form submission logic here, e.g.,
-        // sending the data to an API endpoint.
-        // For this example, we'll just log the data and simulate a delay.
-        console.log(data);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        alert('Form submitted successfully!');
+        setErrorMessage(''); // Clear previous errors
+        try {
+            // Create a new user account in Firebase Authentication
+            const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+            const user = userCredential.user;
+
+            // Save user details to the 'users' collection with a default role of 'user'
+            await setDoc(doc(db, "users", user.uid), {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                email: data.email,
+                role: "user", // Set default role for new users
+            });
+
+            // Reset the form fields on successful submission
+            reset();
+            setSuccessMessage('User added successfully!');
+        } catch (error) {
+            console.error("Error creating user or adding document: ", error);
+            setSuccessMessage(''); // Clear success message if there's an error
+            setErrorMessage(error.message); // Set the error message
+        }
     };
 
     return (
@@ -101,6 +138,16 @@ const AddUserForm = () => {
             >
                 {isSubmitting ? 'Adding User...' : 'Add User'}
             </button>
+
+            {/* Success Message */}
+            {successMessage && (
+                <SuccessAlert successMessage={successMessage} />
+            )}
+
+            {/* Error Message */}
+            {errorMessage && (
+                <ErrorAlert errorMessage={errorMessage} />
+            )}
         </form>
     );
 };

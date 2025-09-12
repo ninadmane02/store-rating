@@ -14,13 +14,10 @@ const Hero = () => {
             </div>
 
             {/* store card */}
-            <div className='w-full h-fit p-4 bg-white border border-zinc-200 rounded-2xl flex gap-6 justify-start items-center relative'>
-
-                {/* store image */}
-                <Image src={'/store.jpg'} alt='store image' height={500} width={500} className='h-32 w-32 object-center object-cover rounded-2xl' />
+            <div className='w-full h-fit p-4 bg-white border border-zinc-200 rounded-2xl flex flex-col md:flex-row gap-6 md:justify-between md:items-center relative'>
 
                 {/* store info */}
-                <div className='w-[60%] flex flex-col gap-2'>
+                <div className='w-full md:w-[60%] flex flex-col gap-2'>
 
                     {/* store name */}
                     <h4 className='text-xl font-semibold'>Lorem ipsum dolor</h4>
@@ -39,7 +36,7 @@ const Hero = () => {
                 </div>
 
                 {/* rating */}
-                <div className='md:flex flex-col gap-2 hidden md:absolute md:right-4'>
+                <div className='flex flex-row md:flex-col gap-2'>
 
                     <button className='flex items-center gap-2'>
                         <FaStar className='text-xl' />
@@ -52,7 +49,6 @@ const Hero = () => {
                     </button>
 
                 </div>
-
 
             </div>
 

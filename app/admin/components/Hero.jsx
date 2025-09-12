@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react';
 import { BiStoreAlt } from "react-icons/bi";
 import StatCard from './StatCard';
 import { FaStar, FaChartBar } from "react-icons/fa";
@@ -9,11 +9,35 @@ import { IoAdd } from "react-icons/io5";
 import StoreTable from './StoreTable';
 import Link from 'next/link';
 import UserTable from './UserTable';
+import { collection, onSnapshot } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 const Hero = () => {
 
     const [openStoreTable, setOpenStoreTable] = useState(true);
     const [openUserTable, setOpenUserTable] = useState(false);
+    const [storesData, setStoresData] = useState([]);
+    const [usersData, setUsersData] = useState([]);
+
+    // Listen for real-time updates on the 'stores' collection
+    useEffect(() => {
+        const unsubscribe = onSnapshot(collection(db, "stores"), (snapshot) => {
+            const stores = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            setStoresData(stores);
+        });
+        // Cleanup the listener when the component unmounts
+        return () => unsubscribe();
+    }, []);
+
+    // Listen for real-time updates on the 'users' collection
+    useEffect(() => {
+        const unsubscribe = onSnapshot(collection(db, "users"), (snapshot) => {
+            const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            setUsersData(users);
+        });
+        // Cleanup the listener when the component unmounts
+        return () => unsubscribe();
+    }, []);
 
     const toogleOpenStoreTable = () => {
         setOpenStoreTable(true);
@@ -36,18 +60,16 @@ const Hero = () => {
 
             {/* stats */}
             <div className='flex gap-2 flex-wrap justify-between'>
-
-                <StatCard title={'Total Stores'} count={'28'} discreption={'Registered on platform'} icon={<BiStoreAlt />} />
+                {/* Dynamically display the total number of stores */}
+                <StatCard title={'Total Stores'} count={storesData.length} discreption={'Registered on platform'} icon={<BiStoreAlt />} />
                 <StatCard title={'Total Ratings'} count={'28'} discreption={'Submitted by users'} icon={<FaStar />} />
                 <StatCard title={'Avg. Rating'} count={'28'} discreption={'Platform average'} icon={<FaChartBar />} />
-                <StatCard title={'Active Users'} count={'28'} discreption={'Who have rated stores'} icon={<FiUsers />} />
-
-
+                {/* Dynamically display the total number of users */}
+                <StatCard title={'Active Users'} count={usersData.length} discreption={'Who have rated stores'} icon={<FiUsers />} />
             </div>
 
             {/* stores/users table switch */}
             <div className='flex gap-2 mt-6'>
-
                 {/* stores */}
                 <button
                     onClick={toogleOpenStoreTable}
@@ -62,7 +84,6 @@ const Hero = () => {
                     <FiUsers className='text-lg' />
                     Users
                 </button>
-
             </div>
 
             {/* heading */}
@@ -84,19 +105,16 @@ const Hero = () => {
                         Add User
                     </Link>
                 }
-
-
             </div>
 
             {/* table */}
             {openStoreTable && (
-                <StoreTable />
+                <StoreTable stores={storesData} />
             )}
 
             {openUserTable && (
-                <UserTable />
+                <UserTable users={usersData} />
             )}
-
         </section>
     )
 }
