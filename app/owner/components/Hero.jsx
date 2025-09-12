@@ -93,20 +93,12 @@ const Hero = () => {
             </div>
 
             {/* store reviews */}
-            <div className='mt-5 md:mt-0 w-full p-6 bg-white rounded-2xl border border-zinc-200'>
+            <div className='mt-5 md:mt-0 w-full p-6 bg-white rounded-2xl border border-zinc-200 hidden'>
 
                 {/* title */}
                 <h4 className='text-2xl font-semibold'>Recent Reviews</h4>
 
                 <p className='text-zinc-400 mb-8'>Latest feedback from your customers</p>
-
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
-                    <Review />
-                    <Review />
-                    <Review />
-                    <Review />
-
-                </div>
             </div>
 
         </section>
