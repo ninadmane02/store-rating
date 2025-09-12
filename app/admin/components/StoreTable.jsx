@@ -1,5 +1,4 @@
 'use client'
-import Image from 'next/image';
 import React from 'react'
 import { FaStar } from "react-icons/fa";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -23,12 +22,8 @@ const StoreTable = ({ stores }) => {
                     {stores.length > 0 ? (
                         stores.map((store) => (
                             <tr key={store.id}>
-                                <td className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap flex items-center gap-2">
-                                    <Image src={'/store.jpg'} height={500} width={500} alt='store img' className='h-10 w-10 object-center object-cover rounded-lg' />
-                                    <div>
-                                        <p>{store.storeName}</p>
-                                        {/* <p className='text-sm text-zinc-400'>Jan 15, 2024</p> */}
-                                    </div>
+                                <td className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                    <p>{store.storeName}</p>
                                 </td>
                                 <td className="px-6 py-4 text-zinc-800 font-semibold">
                                     {store.ownerFirstName} {store.ownerLastName}

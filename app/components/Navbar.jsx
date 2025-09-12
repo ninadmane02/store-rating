@@ -108,7 +108,7 @@ const Navbar = () => {
             {user ? (
                 <>
                     <div className=''>
-                        <button ref={buttonRef} onClick={toggleProfileMenu} className='h-9 w-9 text-white bg-blue-500 rounded-full cursor-pointer'>
+                        <button ref={buttonRef} onClick={toggleProfileMenu} className='h-9 w-9 text-white bg-blue-500 rounded-full cursor-pointer uppercase'>
                             {getInitials()}
                         </button>
                         {openProfileMenu && (
@@ -138,13 +138,14 @@ const Navbar = () => {
                                                     <TbUsers className='text-xl' />
                                                     Add User
                                                 </Link>
+                                                {/* All users get a settings link */}
+                                                <Link href={'/admin/settings'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
+                                                    <LuSettings className='text-xl' />
+                                                    Settings
+                                                </Link>
                                             </>
                                         )}
-                                        {/* All users get a settings link */}
-                                        <Link href={'/settings'} className='text-zinc-500 py-2 px-2 flex gap-3 items-center hover:text-blue-500 hover:bg-blue-50 rounded transition-all duration-200'>
-                                            <LuSettings className='text-xl' />
-                                            Settings
-                                        </Link>
+
                                     </div>
 
                                     {/* Logout button */}

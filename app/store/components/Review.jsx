@@ -24,9 +24,9 @@ const Review = ({ review }) => {
     fetchUser();
   }, [review?.userId]);
 
-  // format Firestore timestamp
+  // safer formatter
   const formatDate = (timestamp) => {
-    if (!timestamp) return "";
+    if (!timestamp?.toDate) return ""; // avoid crashing if undefined or not Firestore Timestamp
     const date = timestamp.toDate();
     return date.toLocaleDateString("en-US", {
       month: "short",

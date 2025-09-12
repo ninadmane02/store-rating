@@ -1,8 +1,4 @@
 import React from 'react'
-import StatCard from '../../components/StatCard';
-import { BiStoreAlt } from "react-icons/bi";
-import { FaStar, FaChartBar } from "react-icons/fa";
-import { FiUsers } from "react-icons/fi";
 import AddStoreForm from './AddStoreForm';
 
 const Hero = () => {
@@ -13,16 +9,6 @@ const Hero = () => {
             <div>
                 <h2 className='text-xl font-semibold'>Admin Dashboard</h2>
                 <p className='text-zinc-500 text-sm md:text-base'>Manage stores, monitor ratings, and view platform statistics</p>
-            </div>
-
-            {/* stats */}
-            <div className='flex gap-2 flex-wrap'>
-
-                <StatCard title={'Total Stores'} count={'28'} discreption={'Registered on platform'} icon={<BiStoreAlt />} />
-                <StatCard title={'Total Ratings'} count={'28'} discreption={'Submitted by users'} icon={<FaStar />} />
-                <StatCard title={'Avg. Rating'} count={'28'} discreption={'Platform average'} icon={<FaChartBar />} />
-                <StatCard title={'Active Users'} count={'28'} discreption={'Who have rated stores'} icon={<FiUsers />} />
-
             </div>
 
             {/* add user form */}

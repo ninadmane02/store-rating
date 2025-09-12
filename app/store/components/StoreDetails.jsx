@@ -15,7 +15,7 @@ const StoreDetails = ({ storeId, storeDetails }) => {
   const [averageRating, setAverageRating] = useState(0);
   const [ratingCounts, setRatingCounts] = useState({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
 
-  // 🔹 listen for reviews in realtime
+  // listen for reviews in realtime
   useEffect(() => {
     if (!storeId) return;
 

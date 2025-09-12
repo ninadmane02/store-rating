@@ -34,7 +34,7 @@ const StoreCard = ({ storeDetails }) => {
                     <div className='py-4 border-t border-b border-zinc-300 flex gap-4 items-center'>
 
                         {/* profile image */}
-                        <button className='h-10 w-10 text-white bg-blue-500 rounded-full '>
+                        <button className='h-10 w-10 text-white bg-blue-500 rounded-full uppercase'>
                             {storeDetails?.ownerFirstName?.[0]}
                             {storeDetails?.ownerLastName?.[0]}
                         </button>

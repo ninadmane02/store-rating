@@ -2,6 +2,7 @@ import React from 'react'
 import Image from 'next/image';
 import { FaStar } from "react-icons/fa";//star icon
 import Link from 'next/link';
+import { FaLocationDot } from "react-icons/fa6";
 
 const StoreCard = ({ store }) => {
     return (
@@ -15,7 +16,7 @@ const StoreCard = ({ store }) => {
 
             {/* shop image */}
             <Link href={`/store/${store.id}`}>
-            <Image src={'/store.jpg'} alt='store image' height={400} width={400} className='w-40 h-40 md:w-64 md:h-64 object-center object-cover rounded-3xl' />
+                <Image src={'/store.jpg'} alt='store image' height={400} width={400} className='w-40 h-40 md:w-64 md:h-64 object-center object-cover rounded-3xl' />
             </Link>
 
             <div>
@@ -25,7 +26,10 @@ const StoreCard = ({ store }) => {
                 </h4>
 
                 {/* store adress */}
-                <p className='text-zinc-500 text-sm md:text-base'>{store.location}</p>
+                <p className='text-zinc-500 text-sm md:text-base flex gap-1 items-center'>
+                    <FaLocationDot className='text-black' />
+                    {store.location}
+                </p>
 
                 {/* total reviews */}
                 <Link href={`/store/${store.id}#reviews`} className='text-sm md:text-base text-zinc-800 cursor-pointer'>
